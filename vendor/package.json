@@ -1,0 +1,87 @@
+{
+  "name": "@polang233/kiro-language-pack",
+  "version": "1.4.0",
+  "description": "Kiro IDE 简繁中文、日语、韩语语言包 · 日本語・한국어 · 安装、预览与恢复。",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/polang233/kiro-language-pack.git"
+  },
+  "homepage": "https://github.com/polang233/kiro-language-pack#readme",
+  "bugs": {
+    "url": "https://github.com/polang233/kiro-language-pack/issues"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "detect": "node scripts/detect-kiro.mjs",
+    "extract": "node scripts/extract.mjs",
+    "index:bundles": "node scripts/index-bundles.mjs",
+    "audit": "node scripts/audit-manifest.mjs",
+    "gap": "node scripts/gap.mjs",
+    "check-upgrade": "node scripts/check-upgrade.mjs",
+    "patch": "node scripts/patch-install.mjs",
+    "test": "node scripts/test-extension.mjs && node --test scripts/test-cli.mjs scripts/test-upgrade.mjs scripts/test-manifest-patch.mjs scripts/test-bundle-literals.mjs scripts/test-install-maintenance.mjs && node scripts/test-patch.mjs",
+    "sync": "node scripts/sync-upstream.mjs",
+    "build": "node scripts/build.mjs",
+    "coverage": "node scripts/coverage.mjs",
+    "validate": "node scripts/validate-dist.mjs",
+    "package": "node scripts/package.mjs",
+    "publish:ovsx": "node scripts/publish.mjs --registry=ovsx",
+    "publish:vsce": "node scripts/publish.mjs --registry=vsce",
+    "verify": "node scripts/build.mjs && node scripts/validate-dist.mjs && node scripts/coverage.mjs && node scripts/audit-manifest.mjs --check-patch",
+    "clean": "node -e \"for (const d of ['dist','reports']) require('fs').rmSync(d,{recursive:true,force:true})\"",
+    "prepack": "node scripts/prepare-npm.mjs",
+    "package:npm": "node scripts/package-npm.mjs",
+    "test:cli": "node --test scripts/test-cli.mjs",
+    "test:package": "node scripts/test-package.mjs",
+    "test:upgrade": "node --test scripts/test-upgrade.mjs",
+    "test:published": "node scripts/test-package.mjs --published"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "3.2.1",
+    "acorn": "8.19.2",
+    "acorn-walk": "8.3.5",
+    "opencc-js": "1.4.1",
+    "ovsx": "0.10.1"
+  },
+  "$devDependencies": "opencc-js is only used by scripts/convert-zh-tw.mjs, which regenerates the zh-tw sources from zh-cn. It is declared so `npm ci` keeps it available.",
+  "bin": {
+    "kiro-language-pack": "bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "scripts/lib/",
+    "scripts/patch-install.mjs",
+    "src/extension/main.cjs",
+    "src/i18n/zh-cn/patch/kiro.kiroAgent.json",
+    "src/i18n/zh-tw/patch/kiro.kiroAgent.json",
+    "src/i18n/ja/patch/kiro.kiroAgent.json",
+    "src/i18n/ko/patch/kiro.kiroAgent.json",
+    "src/i18n/bundle-index.json",
+    "assets/language-pack.vsix",
+    "config.json",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "kiro",
+    "汉化",
+    "中文语言包",
+    "localization",
+    "cli",
+    "chinese",
+    "zh-cn",
+    "zh-tw",
+    "japanese",
+    "korean",
+    "日本語",
+    "한국어"
+  ]
+}

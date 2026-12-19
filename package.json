@@ -1,0 +1,37 @@
+{
+  "name": "kiro-zh",
+  "version": "0.1.0",
+  "private": true,
+  "repository": { "type": "git", "url": "https://github.com/polang233/kiro-zh.git" },
+  "homepage": "https://github.com/polang233/kiro-zh",
+  "files": ["plugin.mjs", "service.mjs", "page/", "vendor/", "docs/", "LICENSE", "README.md"],
+  "description": "在喜鹊中预览、安装或还原 Kiro 中文、日语和韩语语言包。",
+  "type": "module",
+  "main": "./plugin.mjs",
+  "exports": "./plugin.mjs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "bundle": "node scripts/bundle.mjs"
+  },
+  "magpie": {
+    "name": "Kiro 中文",
+    "summary": {
+      "zh": "检查 Kiro 版本，预览界面翻译，安装或还原本地补丁。",
+      "en": "Preview and apply Kiro language packs and restore original application files."
+    },
+    "page": {
+      "title": "Kiro 中文",
+      "file": "page/index.html",
+      "icon": "page/icon.png",
+      "service": {
+        "port": 33885,
+        "option": "port"
+      }
+    },
+    "permissions": []
+  }
+}

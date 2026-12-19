@@ -1,0 +1,185 @@
+{
+  "$comment": "Single source of truth for the build. Everything else is generated.",
+
+  "publisher": "polang233",
+  "$publisher": "Must match the Open VSX namespace you claim with `ovsx create-namespace`, and the Marketplace publisher id if you also publish there. Taken from the GitHub account this repository is authored from; change it here if you publish under an organisation instead.",
+  "namePrefix": "kiro-language-pack",
+  "version": "1.4.0",
+  "license": "MIT",
+  "repository": "https://github.com/polang233/kiro-language-pack",
+  "homepage": "https://github.com/polang233/kiro-language-pack#readme",
+  "bugs": "https://github.com/polang233/kiro-language-pack/issues",
+  "icon": "media/icon.png",
+  "$icon": "Copied into each packaged extension by scripts/build.mjs. 128x128 PNG.",
+
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "$engines": "Lower bound, deliberately below the newest Kiro: 1.0.228 is Code OSS 1.107.1, 1.0.242 is 1.108.2, 1.0.309 / 1.0.395 / 1.0.437 are 1.109.5, and 1.1.14 / 1.1.70 / 1.4.0 are 1.131.0, so ^1.107.0 installs on all of them. Raise it only to require a newer Kiro. `npm run detect` prints the value for the locally installed build.",
+
+  "pack": {
+    "displayName": "Kiro Language Pack — 简体中文 / 繁體中文 / 日本語 / 한국어",
+    "description": "Kiro IDE 中文语言包（简体、繁体汉化）、日本語言語パック、한국어 언어 팩。Editor and Kiro UI in Simplified Chinese, Traditional Chinese, Japanese and Korean.",
+    "$note": "Used by the single-extension `full` mode, which ships every enabled locale in one artifact and lets the host pick by display language. Open VSX / Marketplace show ONE displayName + this description, and both are searched, so both carry the Chinese terms users actually type - there are no per-locale storefront pages. Per-locale naming/description on each locale entry is only used by `companion` / single-locale builds. Only locales with enabled:true are packaged. Keep the displayName starting with Kiro so it sorts with other Kiro extensions in the marketplace, and re-check this text when a non-Chinese locale is enabled."
+  },
+
+  "target": {
+    "kiroExtensionId": "kiro.kiroAgent",
+    "$kiroExtensionId": "publisher.name from resources/app/extensions/kiro.kiro-agent/package.json. The folder name (kiro.kiro-agent) is NOT the extension id.",
+    "verifiedKiroVersions": ["1.0.228", "1.0.242", "1.0.309", "1.0.395", "1.0.437", "1.1.14", "1.1.70", "1.4.0", "1.4.26", "1.4.62", "1.4.154", "1.7.61"],
+    "$verifiedKiroVersions": "Builds whose localizable surface this pack has been reconciled against: `npm run coverage` reports 100% for the Kiro-specific keys and `npm run validate` passes. `npm run check-upgrade` compares the installed Kiro against this list."
+  },
+
+  "locales": [
+    {
+      "id": "zh-cn",
+      "languageName": "Chinese Simplified",
+      "localizedLanguageName": "中文（简体）",
+      "displayName": "Kiro Chinese (Simplified) Language Pack",
+      "description": "Simplified Chinese for the whole Kiro IDE: the editor workbench and Kiro's own interface. Self-contained; replaces the official VS Code language pack. Kiro IDE 完整界面简体中文语言包（含编辑器主体与 Kiro 自有界面），自包含，替代 VS Code 官方中文语言包。",
+      "companionExtension": "ms-ceintl.vscode-language-pack-zh-hans",
+      "upstreamPackDir": "i18n/vscode-language-pack-zh-hans",
+      "enabled": true
+    },
+    {
+      "id": "zh-tw",
+      "languageName": "Chinese Traditional",
+      "localizedLanguageName": "中文（繁體）",
+      "displayName": "Kiro Chinese (Traditional) Language Pack",
+      "description": "Traditional Chinese for the whole Kiro IDE: the editor workbench and Kiro's own interface. Self-contained; replaces the official VS Code language pack. Kiro IDE 完整介面繁體中文語言包（含編輯器主體與 Kiro 自有介面），自包含，替代 VS Code 官方繁體中文語言包。",
+      "companionExtension": "ms-ceintl.vscode-language-pack-zh-hant",
+      "upstreamPackDir": "i18n/vscode-language-pack-zh-hant",
+      "enabled": true
+    },
+    {
+      "id": "ja",
+      "languageName": "Japanese",
+      "localizedLanguageName": "日本語",
+      "companionExtension": "ms-ceintl.vscode-language-pack-ja",
+      "upstreamPackDir": "i18n/vscode-language-pack-ja",
+      "enabled": true
+    },
+    {
+      "id": "ko",
+      "languageName": "Korean",
+      "localizedLanguageName": "한국어",
+      "companionExtension": "ms-ceintl.vscode-language-pack-ko",
+      "upstreamPackDir": "i18n/vscode-language-pack-ko",
+      "enabled": true
+    },
+    {
+      "id": "fr",
+      "languageName": "French",
+      "localizedLanguageName": "français",
+      "companionExtension": "ms-ceintl.vscode-language-pack-fr",
+      "upstreamPackDir": "i18n/vscode-language-pack-fr",
+      "enabled": false
+    },
+    {
+      "id": "de",
+      "languageName": "German",
+      "localizedLanguageName": "Deutsch",
+      "companionExtension": "ms-ceintl.vscode-language-pack-de",
+      "upstreamPackDir": "i18n/vscode-language-pack-de",
+      "enabled": false
+    },
+    {
+      "id": "es",
+      "languageName": "Spanish",
+      "localizedLanguageName": "español",
+      "companionExtension": "ms-ceintl.vscode-language-pack-es",
+      "upstreamPackDir": "i18n/vscode-language-pack-es",
+      "enabled": false
+    },
+    {
+      "id": "it",
+      "languageName": "Italian",
+      "localizedLanguageName": "italiano",
+      "companionExtension": "ms-ceintl.vscode-language-pack-it",
+      "upstreamPackDir": "i18n/vscode-language-pack-it",
+      "enabled": false
+    },
+    {
+      "id": "ru",
+      "languageName": "Russian",
+      "localizedLanguageName": "русский",
+      "companionExtension": "ms-ceintl.vscode-language-pack-ru",
+      "upstreamPackDir": "i18n/vscode-language-pack-ru",
+      "enabled": false
+    },
+    {
+      "id": "pt-br",
+      "languageName": "Portuguese (Brazil)",
+      "localizedLanguageName": "português (Brasil)",
+      "companionExtension": "ms-ceintl.vscode-language-pack-pt-BR",
+      "upstreamPackDir": "i18n/vscode-language-pack-pt-BR",
+      "enabled": false
+    },
+    {
+      "id": "tr",
+      "languageName": "Turkish",
+      "localizedLanguageName": "Türkçe",
+      "companionExtension": "ms-ceintl.vscode-language-pack-tr",
+      "upstreamPackDir": "i18n/vscode-language-pack-tr",
+      "enabled": false
+    },
+    {
+      "id": "pl",
+      "languageName": "Polish",
+      "localizedLanguageName": "polski",
+      "companionExtension": "ms-ceintl.vscode-language-pack-pl",
+      "upstreamPackDir": "i18n/vscode-language-pack-pl",
+      "enabled": false
+    },
+    {
+      "id": "cs",
+      "languageName": "Czech",
+      "localizedLanguageName": "čeština",
+      "companionExtension": "ms-ceintl.vscode-language-pack-cs",
+      "upstreamPackDir": "i18n/vscode-language-pack-cs",
+      "enabled": false
+    }
+  ],
+  "$locales": "Every language microsoft/vscode-loc ships is listed here; only the enabled ones are built. To contribute a language, create src/i18n/<id>/ (see CONTRIBUTING.md) and flip `enabled` to true - no script changes needed. For a language vscode-loc does not cover, add an entry with upstreamPackDir set to null: the workbench then stays English and only the Kiro strings are translated.",
+
+  "modes": {
+    "full": {
+      "enabled": true,
+      "perLocale": false,
+      "nameSuffix": "",
+      "displayNameSuffix": "",
+      "includeUpstream": true,
+      "kiroOnly": false,
+      "requireCompanion": false,
+      "$note": "The published product. One extension declaring every enabled locale, so the host picks by display language and untranslated strings fall back to English. Self-contained: it carries the vscode-loc workbench baseline plus the Kiro translations, and therefore owns the `vscode` translation id. Do not install an official VS Code language pack alongside it - see $why.",
+      "$why": "Kiro is a fork that compiled its own UI into the Code OSS core (vs/workbench/contrib/kiroStandalone/*, vs/workbench/contrib/spec/*, the rewritten chat contrib). Those strings live in the `vscode` translation id, not in a separate extension id, and languagepacks.json maps one id to exactly one file - there is no per-key merge. Translating Kiro's Settings panel therefore requires owning `vscode`, which rules out coexisting with the official pack."
+    },
+    "companion": {
+      "enabled": false,
+      "perLocale": true,
+      "nameSuffix": "-companion",
+      "displayNameSuffix": " (Companion)",
+      "includeUpstream": false,
+      "kiroOnly": true,
+      "requireCompanion": false,
+      "$note": "One extension per locale, claiming only the `kiro.kiroAgent` id, ~11 KB. Coexists with the official VS Code language pack because it does not touch the `vscode` id. The trade-off is scope: it reaches the 72 manifest strings (command titles, view names, spec toolbar) but not the Settings panel, the session list or anything else Kiro compiled into the core. Disabled by default.",
+      "$requireCompanion": "Set to true to emit extensionDependencies for the locale's companionExtension, so installing this pack pulls in the official VS Code language pack automatically. Off by default: it hard-couples the two and fails if the companion is unavailable in the target registry."
+    }
+  },
+
+  "upstream": {
+    "repo": "microsoft/vscode-loc",
+    "ref": "main",
+    "$ref": "Pin to a tag or commit sha for reproducible releases. `main` is convenient during development.",
+    "$license": "vscode-loc source and strings are MIT licensed, so redistribution is permitted. See NOTICE."
+  },
+
+  "build": {
+    "filterByKiroMetadata": true,
+    "$filterByKiroMetadata": "Drop keys that do not exist in the local Kiro build. Shrinks the pack and makes coverage numbers meaningful. Automatically disabled when metadata/ is absent (e.g. in CI).",
+    "repairMismatchedMarkers": true,
+    "$repairMismatchedMarkers": "Drop inherited translations whose {0} placeholders, $(icon) references or (command:...) links no longer match the English source in the installed Kiro build. Those strings render broken text, so falling back to English is strictly better. Mismatches in files this repository maintains are reported instead of dropped. Requires metadata/.",
+    "dropEmptyBundles": true,
+    "prettyJson": false
+  }
+}
