@@ -34,6 +34,11 @@ magpie plugin add github:polang233/kiro-zh
 - 切换语言时重新预览和应用即可。要卸载补丁，请选择「资源维护 → 还原程序文件」。该操作不卸载扩展、不重置显示语言，也不会装回先前移除的冲突包。
 - 插件服务使用本机端口，不需要喜鹊模型、账号或用量读取权限。无需向页面输入任何密钥。
 
+## 其他喜鹊语言插件
+
+- [Claude 中文](https://github.com/polang233/claude-desktop-zh) 为 Claude Desktop 第三方模式加载中文界面。
+- [Antigravity 中文](https://github.com/polang233/antigravity-zh) 可以检查、应用和还原社区汉化包。
+
 ### 开发
 
 仓库的 `vendor/` 包含固定版本的语言包。维护者可用 `node scripts/bundle.mjs` 从语言包的 GitHub Release 重新生成，也可传入本地 TGZ 路径。脚本校验 TGZ 和 VSIX 的 SHA-256，再使用系统 tar 解包。用 `node --test test/controller.test.mjs` 检查请求边界与预览，运行 `./scripts/package.ps1` 打包 ZIP。
