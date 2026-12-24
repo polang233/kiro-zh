@@ -25,6 +25,14 @@ Search for **Kiro Language Pack** by **polang233** in Kiro. The optional CLI pat
 | Quick Spec | 快速规格 | 快速規格 | クイック仕様 | 빠른 사양 |
 | Give Feedback | 提供反馈 | 提供意見 | フィードバックを送信 | 피드백 보내기 |
 
+## Windows preview and Magpie integration
+
+![Kiro 1.7.61 on Windows with the Simplified Chinese model selector](https://raw.githubusercontent.com/polang233/kiro-language-pack/main/docs/images/kiro-1761-models.jpg)
+
+[New session](https://github.com/polang233/kiro-language-pack/blob/main/docs/images/kiro-1761-chat.jpg) · Kiro IDE 1.7.61 with Language Pack 1.4.0 and the optional patch.
+
+In Magpie, add `github:polang233/kiro-zh` to manage translations from the [Kiro sidebar plugin](https://github.com/polang233/kiro-zh). Preview the file list and quit Kiro before applying changes. Magpie plugin 0.1.1 supports Kiro 1.7.76 and 1.7.61.
+
 ## Command-line installation
 
 Node.js 22+ is recommended; the minimum is 18.17. Quit Kiro completely first.
@@ -71,7 +79,7 @@ The extension id remains `polang233.kiro-language-pack`. The setting `kiroLangua
 
 The optional CLI patch also translates parts of chat, hooks, reviews, memory and workflows. It edits app files. Run `preview` first and rerun the installer when changing languages. Indexed UI text is skipped when a script does not match. Some new translations are machine-assisted. Feedback on wording is welcome.
 
-The translations target Kiro **1.7.61** (Code OSS 1.145.0). New or untranslated text stays in English. UI language does not change AI reply language; use a steering file such as `.kiro/steering/language.md` for that.
+The translations target Kiro **1.7.76** (Code OSS 1.145.0). New or untranslated text stays in English. UI language does not change AI reply language; use a steering file such as `.kiro/steering/language.md` for that.
 
 ## Development and license
 

@@ -13,6 +13,9 @@ const run = promisify(execFile);
 const local = file => fileURLToPath(new URL(file, import.meta.url));
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const config = read(local('vendor/config.json'));
+const supportedVersions = ['bundle-index.json', 'bundle-index-1.7.61.json']
+  .map(file => read(local('vendor/src/i18n/' + file)).kiroVersion)
+  .filter(version => config.target.verifiedKiroVersions.includes(version));
 const pluginVersion = read(local('package.json')).version;
 const locales = config.locales.filter(l => l.enabled).map(l => l.id);
 const examples = Object.fromEntries(locales.map(id => {
@@ -51,13 +54,13 @@ export function controller(options = {}) {
       const record = existsSync(state.recordPath) ? read(state.recordPath) : null;
       const active = record && record.status !== 'restored';
       const snapshot = {
-        dir, version: info.kiroVersion, pack: config.version, verified: config.target.verifiedKiroVersions.at(-1),
+        dir, version: info.kiroVersion, pack: config.version, verified: supportedVersions.join('、'), supported: supportedVersions.includes(info.kiroVersion),
         patched: active ? record.locale : null, installed: active ? record.packVersion : null,
         backup: active ? Object.keys(record.files).length : 0, state: active ? record.status : null,
         time: active ? record.patchedAt : null
       };
       if (action === 'status') return { ...snapshot, examples, pluginVersion };
-      if (action !== 'restore' && snapshot.version !== snapshot.verified)
+      if (action !== 'restore' && !snapshot.supported)
         throw error('此版本尚未验证，已暂停安装。请更新喜鹊插件后再试。');
       const signature = sha256(JSON.stringify([state.recordPath, record, locale]));
       if (action === 'preview') ticket = null;

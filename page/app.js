@@ -125,7 +125,7 @@
     el('panel').hidden = false;
     el('retry').hidden = true;
     reset();
-    if (state.version !== state.verified) notice('当前语言包已验证 Kiro ' + state.verified + '，请更新插件。');
+    if (!state.supported) notice('当前语言包已验证 Kiro ' + state.verified + '，请更新插件。');
   }
   async function task(message, run) {
     controls.forEach(c => { c.disabled = true; });

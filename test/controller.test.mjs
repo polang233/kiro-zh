@@ -58,7 +58,7 @@ test('preview is read-only and confirmations bind the exact language and app', a
   const env = {...process.env};
   t.after(() => { process.env = env; });
   process.env.HOME = process.env.USERPROFILE = process.env.APPDATA = process.env.LOCALAPPDATA = base;
-  const product = {nameShort:'Kiro',version:'1.7.61',commit:'test',dataFolderName:'.kiro'};
+  const product = {nameShort:'Kiro',version:'1.7.76',commit:'test',dataFolderName:'.kiro'};
   const put = () => writeFileSync(path.join(root,'product.json'),JSON.stringify(product));
   put();
   writeFileSync(path.join(root,'package.json'),'{"name":"kiro","version":"1.145.0"}');
@@ -75,6 +75,11 @@ test('preview is read-only and confirmations bind the exact language and app', a
   assert.equal(readFileSync(file,'utf8'), text);
   await assert.rejects(execute('install',{locale:'ja',confirmation:result.confirmation}), /过期/);
   await assert.rejects(execute('install',{confirmation:result.confirmation}), /过期/);
+  assert.equal(result.pack, '1.4.1');
+  assert.equal(result.supported, true);
+  product.version='1.7.61';put();
+  assert.equal((await execute('preview')).count, 1);
   product.version='9.9.9';put();
+  assert.equal((await execute('status')).supported, false);
   await assert.rejects(execute('preview'), /尚未验证/);
 });
